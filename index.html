@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Existential Graphs: an interactive tutorial</title>
+<meta name="claude:search" content="An interactive tutorial on Charles S. Peirce's existential graphs, the Alpha (propositional) and Beta (first-order) systems of diagrammatic logic. You draw graphs on a dark sheet of assertion with cuts, letters, predicates and lines of identity, follow a step-by-step tutorial, browse a gallery of examples, and prove theorems using only Peirce's inference rules. A live panel reads each graph as a logical formula.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="appbar">
+  <div class="brand" title="Peirce's existential graphs, Alpha and Beta">
+    <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true">
+      <rect x="1" y="1" width="26" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="12" y="4.5" width="11.5" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="7" cy="10" r="1.8" fill="currentColor"/>
+    </svg>
+    <span class="brand-name">Existential Graphs</span>
+  </div>
+
+  <div class="seg" id="seg-system" role="group" aria-label="System">
+    <button type="button" data-system="alpha" title="Alpha: letters and cuts (propositional logic)">Alpha</button>
+    <button type="button" data-system="beta" title="Beta: predicates, lines of identity and cuts (first-order logic)">Beta</button>
+  </div>
+  <div class="seg" id="seg-mode" role="group" aria-label="Mode">
+    <button type="button" data-mode="edit" title="Edit: build any graph freely">Edit</button>
+    <button type="button" data-mode="prove" title="Prove: only Peirce's inference rules may change the graph">Prove</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="bar-group" id="bar-actions"></div>
+</header>
+
+<div id="main">
+  <section id="work">
+    <div id="tools" role="toolbar" aria-label="Tools"></div>
+
+    <div id="sheet">
+      <svg id="canvas" class="eg-svg" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Sheet of assertion">
+        <g id="content"></g>
+      </svg>
+
+      <div id="empty-hint" hidden>
+        <div class="empty-title">The sheet of assertion is blank.</div>
+        <div class="empty-sub">Nothing is asserted yet. Pick a tool above and click anywhere on the sheet,<br>
+          or follow the Tutorial on the right.</div>
+      </div>
+
+      <aside id="proof" hidden></aside>
+
+      <div id="popup" class="popup" hidden>
+        <input id="popup-name" type="text" autocomplete="off" spellcheck="false" placeholder="name">
+        <div class="stepper" id="popup-hooks" title="Number of hooks (Up / Down)">
+          <span class="stepper-label">hooks</span>
+          <button type="button" data-step="-1" tabindex="-1" aria-label="Fewer hooks">&minus;</button>
+          <span class="stepper-value" id="popup-arity">1</span>
+          <button type="button" data-step="1" tabindex="-1" aria-label="More hooks">+</button>
+        </div>
+        <span class="popup-hint"><kbd>Enter</kbd></span>
+      </div>
+
+      <div id="toast" hidden></div>
+      <div id="status"></div>
+    </div>
+
+    <footer id="reading">
+      <div class="read-col read-formula">
+        <div class="read-label">Reading</div>
+        <div class="formula" id="f-idiomatic" title="Idiomatic reading"></div>
+        <div class="formula-lit"><span class="tag">literal</span><span id="f-literal"></span></div>
+      </div>
+      <div class="read-col read-truth" id="truth-col">
+        <div class="read-label">Truth table</div>
+        <div id="truth"></div>
+      </div>
+      <div class="read-col read-egl">
+        <label class="read-label" for="egl-input">EGL text <span class="read-note">edit and press Enter to load</span></label>
+        <input id="egl-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. (P (Q))">
+        <div id="egl-error" class="egl-err"></div>
+      </div>
+      <div id="truth-pop" hidden></div>
+    </footer>
+  </section>
+
+  <aside id="panel">
+    <nav id="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="tutorial">Tutorial</button>
+      <button type="button" role="tab" data-tab="examples">Examples</button>
+      <button type="button" role="tab" data-tab="rules">Rules</button>
+    </nav>
+    <div class="tab-body" id="tab-tutorial"></div>
+    <div class="tab-body" id="tab-examples" hidden></div>
+    <div class="tab-body" id="tab-rules" hidden></div>
+  </aside>
+</div>
+
+<script src="js/model.js"></script>
+<script src="js/examples.js" onerror="void 0"></script>
+<script src="js/tutorial.js" onerror="void 0"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
